@@ -10,14 +10,14 @@
             <div class="column is-one-fifth">
                 <form @submit.prevent="submitForm">
                     <div class="field">
-                        <label>Такса (лв.)</label>
+                        <label>Такса</label>
                         <div class="control">
                             <input type="decimal" class="input" v-model="taxes.tax">
                         </div>
                     </div>
 
                     <div class="field">
-                        <label>Цена на киловат (лв.)</label>
+                        <label>Цена на киловат</label>
                         <div class="control">
                             <input type="decimal" class="input" v-model="taxes.kWprice">
                         </div>

@@ -2,7 +2,7 @@
   <div class="container">
     <div class="box has-background-info-light">
       <h1 class="is-size-4 has-text-weight-bold">Показания от {{ indDate }}</h1>
-      <h3>Сумите са формирани при цена за киловат: {{ taxes.kWprice }}лв/{{ toEuro(taxes.kWprice) }}€ и такса: {{taxes.tax}}лв/{{ toEuro(taxes.tax) }}€</h3>
+      <h3>Сумите са формирани при цена за киловат: {{ taxes.kWprice }}€ и такса: {{taxes.tax}}€</h3>
       <h3>Информация за плащания: {{ taxes.cashierName }} <i class="fas fa-phone"></i> {{ taxes.cashierPhone }}</h3>
     </div>
 
@@ -53,13 +53,9 @@ export default {
       this.getIndications()
   },
   methods: {
-      toEuro(value) {
-          const fixing = 1.95583;
-          return (value / fixing).toFixed(2);
-      },
       getBill(newInd, oldInd) {
-          const levaBill = (Number(newInd) - Number(oldInd)) * this.taxes.kWprice + this.taxes.tax;
-          return `${levaBill.toFixed(2)}лв/${this.toEuro(levaBill)}€`;
+          const bill = (Number(newInd) - Number(oldInd)) * this.taxes.kWprice + this.taxes.tax;
+          return `${bill.toFixed(2)}€`;
       },
       async getIndications() {
           this.$store.commit('setLoading', true)
