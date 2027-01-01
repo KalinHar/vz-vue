@@ -2,7 +2,7 @@
   <div class="container">
     <div class="box has-background-info-light">
       <h1 class="is-size-4 has-text-weight-bold">Плащания за {{ indDate}}</h1>
-      <h3>Сумите са формирани при цена за киловат: {{ taxes.kWprice }}лв/{{ toEuro(taxes.kWprice) }}€ и такса: {{taxes.tax}}лв/{{ toEuro(taxes.tax) }}€</h3>
+      <h3>Сумите са формирани при цена за киловат: {{ taxes.kWprice }}€ и такса: {{taxes.tax}}€</h3>
     </div> 
 
     <div class="column is-12">
@@ -36,8 +36,8 @@
 
       <div class="box columns has-background-info-light">
         <div class="column">
-          <p>Обща сума: {{ totalSum.toFixed(2) }}лв/{{ toEuro(totalSum) }}€</p>
-          <p>Касова наличност: {{ cash.toFixed(2) }}лв/{{ toEuro(cash) }}€</p>
+          <p>Обща сума: {{ totalSum.toFixed(2) }}€</p>
+          <p>Касова наличност: {{ cash.toFixed(2) }}€</p>
         </div>
         <div class="column has-text-right">
           <p>Главен ел. киловати: {{ indMain.new - indMain.old}} kW</p>
@@ -77,13 +77,9 @@ export default {
         this.getIndications()
     },
     methods: {
-        toEuro(value) {
-            const fixing = 1.95583;
-            return (value / fixing).toFixed(2);
-        },
         getBill(newInd, oldInd) {
-            const levaBill = (Number(newInd) - Number(oldInd)) * this.taxes.kWprice + this.taxes.tax;
-            return `${levaBill.toFixed(2)}лв/${this.toEuro(levaBill)}€`;
+            const bill = (Number(newInd) - Number(oldInd)) * this.taxes.kWprice + this.taxes.tax;
+            return `${bill.toFixed(2)}€`;
         },
         async getIndications() {
             this.$store.commit('setLoading', true)
