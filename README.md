@@ -18,3 +18,10 @@ npm run build
 
 ### Customize configuration
 See [Configuration Reference](https://cli.vuejs.org/config/).
+
+
+### Firebase deploy hosting
+```
+npm run build 
+firebase deploy --only hosting
+```
